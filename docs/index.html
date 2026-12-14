@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111c31">
+<meta name="description" content="Una misión de 46 pasos y siete alternativas. Juega en Marte y descubre cómo una decisión temprana cambia las posibilidades de llegar a la última esclusa.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>WATNEY · Huellas en Marte | LambdaOpsLab</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
+:root{--ink:#131f33;--paper:#fbf6ed;--muted:#495564;--line:#d5cfc4;--rust:#9c381e;--sun:#ffac73;--mint:#92e7d2}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.6 system-ui,sans-serif}
+.wrap{width:min(1112px,91%);margin:auto}a{color:inherit;text-underline-offset:.2em}p,h1,h2,h3{margin:0}p+p{margin-top:14px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.04;letter-spacing:-.042em}
+h2{font-size:clamp(34px,4.4vw,57px)}h3{font-size:19px;line-height:1.3}
+small,.mono,.eyebrow,.tag{font:650 12px/1.45 ui-monospace,Consolas,monospace;letter-spacing:.11em}
+.eyebrow{display:block;color:var(--rust);margin:0 0 16px;text-transform:uppercase}
+.flex,nav,.row,.tabs,.sw,.transport,.kpis,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+a.skip{position:absolute;top:-100px;left:8px;z-index:5;padding:10px;background:white}a.skip:focus{top:0}
+button,.btn{font:650 15px/1.3 system-ui,sans-serif;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:9px;padding:13px 18px;min-height:44px;background:var(--sun);color:#152236;touch-action:manipulation}
+button:hover,.btn:hover{filter:brightness(1.09)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #399cbd;outline-offset:3px}
+.top{background:#111c31;color:#fff4de}
+nav{height:74px;border-bottom:1px solid #ffffff27}.brand{display:flex;gap:10px;align-items:center;font:bold 20px/1 ui-monospace,monospace;text-decoration:none;letter-spacing:.12em}
+nav .links{display:flex;align-items:center;gap:clamp(16px,3vw,38px)}nav .links a{color:#e8e7ee;font-size:14px;text-decoration:none}nav .links a:hover{text-decoration:underline}
+#openGame{padding:9px 16px;background:transparent;color:var(--sun);border:1px solid #ffac7390}
+.hero{display:grid;grid-template-columns:42% 58%;align-items:center;min-height:495px;padding:55px 0 68px}
+.hero .eyebrow{color:var(--sun)}.hero h1{font-size:clamp(72px,7.4vw,100px);line-height:.96}
+.hero p{margin:22px 0 26px;color:#d9dfed;font-size:18px;max-width:390px;padding-right:10px;line-height:1.52}
+.hero img{width:100%;display:block;image-rendering:pixelated;border-radius:15px}
+.hero figure{margin:0;min-width:0}.hero>div{min-width:0}.hero figcaption{color:#afbed3;font-size:11px;display:flex;justify-content:space-between;margin-top:12px}
+.hero .btn{gap:25px}.hero .btn span{font-size:18px}
+.intro,.future{display:grid;grid-template-columns:40% 1fr;gap:7%;padding:76px 0}
+.intro p,.future p,.method p,.notes{color:var(--muted)}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;padding:0 0 72px}
+.method article{border-top:1px solid var(--line);padding-top:17px}.method h3{margin-bottom:10px}.method p{font-size:16px}.method b{color:var(--rust);font:600 16px monospace;margin-right:8px}
+.lab{background:#111c31;color:#fff4df;padding:62px 0}
+.lab .eyebrow,.lab strong{color:var(--sun)}.lab .lead{max-width:760px;margin:17px 0 28px;color:#d5deeb}
+.grid{display:grid;grid-template-columns:1fr 1.06fr;gap:22px;align-items:start}
+.grid article,dialog{background:#192941;border:1px solid #354560;border-radius:16px;padding:22px;min-width:0;color:#fff5e3}
+.lab small,.lab .tag,dialog small{color:var(--mint)}
+.grid button,dialog button{background:#243a55;border-color:#516984;color:#f8f2e7;padding:10px 12px;font-size:14px}
+button[aria-pressed=true]{background:var(--mint);color:#0e2931;border-color:var(--mint)}
+.sw button,.tabs button{flex:1}.sw{margin:6px 0}.hint,details{font-size:14px;color:#c1cedf}.hint{margin:6px 0 15px}
+#result{border-left:3px solid #ffd58a;padding:10px 14px;margin:18px 0;background:#23384e;border-radius:0 10px 10px 0}
+#result.fail{background:#392a32;border-color:#ff9579}
+#explain{font-size:14px;line-height:1.5;margin-top:5px}#outcome{color:#ffd58a;font:600 21px/1.2 system-ui,sans-serif;letter-spacing:-.025em}
+.kpis{margin:14px 0 5px}canvas{image-rendering:pixelated;width:100%;height:auto;display:block;margin:10px auto;border-radius:8px;max-width:490px}
+#progress{width:100%;accent-color:var(--mint);height:22px;margin:10px 0}
+#legend{color:#c6d3e2;font-size:13px}#readout{font-weight:600;font-size:14px;text-align:center}#detail{margin-bottom:0}
+#flag{font-size:13px;color:var(--sun);font-weight:bold}#reset{font-size:13px;padding:8px;background:transparent}summary{cursor:pointer;color:var(--mint)}
+.lab details{margin:20px 0 0;max-width:820px}.lab details p{margin-top:10px}
+.results{padding:75px 0 0}.results .lead{max-width:770px;margin:16px 0 28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px 0 28px;border-top:1px solid var(--line)}
+.stats b{font:normal clamp(38px,5vw,63px)/1.17 Georgia,serif;color:var(--rust);display:block}.stats span{font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:14px 10px;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}
+thead{background:#ebe5da}th{font-size:14px}tbody th{font-weight:500}tr.original{background:#e2efe7}tr.original th{font-weight:700}
+.notes{margin-top:15px;font-size:14px}.conclusion{margin-top:32px;max-width:835px;font:normal clamp(24px,3vw,34px)/1.25 Georgia,serif;color:var(--ink)}
+.future{border-top:1px solid var(--line);margin-top:70px;padding:60px 0}
+.refs{border-top:1px solid var(--line);padding:29px 0 50px;font-size:14px;color:var(--muted)}.refs h3{font-size:16px;color:var(--ink)}.refs a{color:var(--rust)}.refs li{padding-bottom:8px}.refs ul{padding-left:20px}
+footer{padding:24px 0;background:#111c31;color:#f7ecde;font-size:14px}footer a{color:var(--sun)}
+dialog{margin:auto;max-height:96dvh;width:min(480px,95vw);padding:15px}dialog::backdrop{background:#060d1ee6}body:has(dialog[open]){overflow:hidden}
+dialog h2{font:650 19px/1.2 system-ui,sans-serif;letter-spacing:-.02em}dialog p{font-size:13px;color:#dae1ed;margin:6px 0}dialog strong{color:var(--mint)}dialog #gameMap{max-width:min(100%,52vh);touch-action:none}dialog #playLine{color:#ffdc9c;font-size:14px;font-weight:600;min-height:25px}#pad{display:grid;grid-template-columns:repeat(3,55px);gap:5px;justify-content:center}#pad button{font-size:20px;padding:5px}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}#playNext{background:var(--mint);color:#132332;margin:10px auto}#closeGame{padding:7px 12px}#playReset{font-size:13px}
+[hidden]{display:none!important}.mobile{display:none}
+@media(max-width:850px){.hero{min-height:0;grid-template-columns:43% 57%;padding:46px 0}.hero h1{font-size:65px}.hero p{font-size:16px}.grid{gap:12px}.grid article{padding:14px}.sw,.tabs{gap:6px}.grid button{font-size:13px;padding:9px 5px}.lab .hint{font-size:13px}.method{gap:19px}.grid small{letter-spacing:.045em}}
+@media(max-width:730px){nav{height:62px}.brand{font-size:17px}nav .links a{display:none}.mobile{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:18px}.mobile a{color:#c8d6ed}.hero{grid-template-columns:1fr;gap:24px;padding:33px 0 30px}.hero h1{font-size:clamp(45px,11vw,72px);line-height:1.02}.hero h1 br{display:none}.hero p{margin:14px 0 18px;max-width:100%}.hero .eyebrow{font-size:11px;margin-bottom:12px}.hero figure{width:100%;max-width:480px;margin:auto}.hero figcaption{font-size:10px}
+.intro,.future,.grid,.method{grid-template-columns:1fr;gap:18px}.intro,.lab,.future{padding:43px 0}.method{padding-bottom:40px}.method article{padding-top:14px}.method h3{margin-bottom:5px}.results{padding-top:43px}.future{margin-top:42px}
+.stats{grid-template-columns:1fr 1fr;gap:14px}.stats b{font-size:40px}.stats span{font-size:14px}body{font-size:16px}
+th,td,tbody th{font-size:13px;padding:11px 5px}thead th{font-size:12px}td{white-space:nowrap}footer .wrap{flex-wrap:wrap}.kpis{font-size:14px}.grid article{padding:13px}.grid small{font-size:11px}.row{gap:5px}#outcome{font-size:19px}.grid{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="inicio">
+<a class="skip" href="#proyecto">Saltar al proyecto</a>
+<div class="top"><div class="wrap">
+<nav aria-label="Navegación principal"><a class="brand" href="#inicio"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#ffab70"/><path d="M3 19H29M7 25H25" stroke="#dc633f" stroke-width="2"/><path d="M1 22L30 10" stroke="#111c31" stroke-width="5"/><path d="M1 22L30 10" stroke="#fff4dd" stroke-width="2"/></svg>WATNEY</a><div class="links"><a href="#proyecto">Proyecto</a><a href="#laboratorio">Laboratorio</a><a href="#resultados">Resultados</a><button id="openGame" aria-haspopup="dialog">▶　Jugar</button></div></nav>
+<div class="hero"><div><span class="eyebrow">LambdaOpsLab　 /　 Experimento 001</span>
+<h1>Huellas <br>en Marte</h1>
+<p>Tomar un atajo ahorra cuatro pasos. Dos sectores después, al astronauta le falta uno para llegar a la salida. ¿Qué pasó en el camino?</p>
+<a class="btn" href="#laboratorio">Cambiar una decisión <span aria-hidden="true">↓</span></a>
+<div class="mobile"><a href="#proyecto">Proyecto</a><a href="#resultados">Resultados</a><a href="#futuro">Lo que sigue</a></div></div>
+<figure><img width="420" height="265" style="height:auto" alt="Un astronauta observa una estación al otro lado de un cañón marciano al atardecer." src="data:image/png;base64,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"><figcaption class="mono"><span>M 000　/　MARTE</span><span>03 SECTORES</span></figcaption></figure></div></div></div>
+<main>
+<div class="wrap"><section class="intro" id="proyecto">
+<div><span class="eyebrow">01　/　Objetivo y alcance</span><h2>¿Qué puede enseñar una partida?</h2></div>
+<div><p>WATNEY investiga cómo un agente podría aprender de sus propias decisiones y de las personas que juegan. En <em>Huellas en Marte</em> empezamos por una pregunta que podemos comprobar en un mapa pequeño.</p>
+<p><strong>¿Podemos reconstruir una partida humana y explicar qué decisión cambió el resultado?</strong> El alcance de esta primera prueba es un mapa de tres sectores, una partida voluntaria y siete variaciones bajo las mismas reglas.</p></div></section>
+<div class="method"><article><h3><b>01</b> Jugar</h3><p>Cruza tres sectores antes de quedarte sin oxígeno. Un tanque te ayuda ahora. Un cristal aumenta la reserva con la que empiezas cada sector posterior.</p></article>
+<article><h3><b>02</b> Reconstruir</h3><p>En el prototipo local guardamos cada acción, las opciones disponibles y los recursos antes y después. El motor reprodujo los 46 pasos de la partida.</p></article>
+<article><h3><b>03</b> Comparar</h3><p>Elegimos una ruta alternativa por sector mediante una búsqueda sobre el mapa. Combinamos las rutas y calculamos el desenlace de cada una.</p></article></div></div>
+<section class="lab" id="laboratorio"><div class="wrap">
+<span class="eyebrow">02　/　Laboratorio interactivo</span><h2>A un paso de la salida</h2>
+<p class="lead">Empieza por elegir <strong>Atajo</strong> en el primer sector. Observa dónde se detiene WATNEY en el tercero. Después cambia el tanque del segundo sector por el cristal. ¿Recuperas el paso que faltaba?</p>
+<noscript>Para jugar o comparar rutas activa JavaScript. Puedes leer el método y los resultados más abajo.</noscript>
+<div class="grid"><article>
+<div class="row"><span id="flag">Partida registrada</span><button id="reset">Restaurar partida</button></div>
+<div id="result" aria-live="polite" aria-atomic="true"><h2 id="outcome"></h2><p id="explain"></p></div>
+<small>01　/　EL PRIMER DESVÍO</small>
+<div class="sw"><button id="a0">Cristal · 12 pasos</button><button id="a1">Atajo · 8 pasos</button></div>
+<p class="hint">Ambas rutas llegan con 2 de oxígeno. El cristal añade una unidad al inicio de cada sector posterior.</p>
+<small>02　/　EL MISMO NÚMERO DE PASOS</small>
+<div class="sw"><button id="b0">Tanque · 14 pasos</button><button id="b1">Cristal · 14 pasos</button></div>
+<p class="hint" id="second"></p>
+<small>03　/　LA ÚLTIMA ESCLUSA</small>
+<div class="sw"><button id="c0">Tanque · 20 pasos</button><button id="c1">Directa · 14 pasos</button></div>
+<p class="hint">Ambas recogen el último cristal. La ruta larga pasa también por el tanque, que aporta 5 unidades.</p>
+</article><article>
+<nav class="tabs"><button id="t0">Sector 1</button><button id="t1">Sector 2</button><button id="t2">Sector 3</button></nav>
+<div class="kpis"><small id="source"></small><strong id="air"></strong><strong id="stones"></strong></div>
+<canvas id="map" width="360" height="280" role="img" aria-label="Reconstrucción del recorrido de WATNEY en Marte"></canvas>
+<div id="legend">Huellas en crema · esclusa verde · cristal amarillo · tanque azul · grietas rojas</div>
+<input type="range" min="0" id="progress" aria-label="Paso del recorrido">
+<div class="transport"><button id="less" aria-label="Paso anterior">←</button><span id="readout"></span><button id="more" aria-label="Paso siguiente">→</button></div>
+<p class="hint" id="detail"></p>
+</article></div>
+
+<details><summary>Reglas y límites de la simulación</summary><p>Cada sector empieza con 14 unidades de oxígeno y una más por cada cristal anterior. Cada paso normal consume una unidad. Cruzar una grieta cuesta tres en total. El tanque proporciona cinco una sola vez. El oxígeno sobrante se descarta al cambiar de sector.</p><p>Se puede gastar la última unidad al entrar en la esclusa. Si se agota antes, la misión termina. Al cambiar una ruta mantenemos las demás secuencias de movimientos, hasta donde permita el oxígeno. El mapa muestra el final por defecto. El deslizador permite revisar cada paso.</p></details>
+</div></section>
+<div class="wrap"><section class="results" id="resultados"><span class="eyebrow">03　/　Resultados</span>
+<h2>El valor de cuatro pasos más</h2>
+<p class="lead">Tanto el atajo como el desvío del primer sector dejan dos unidades al salir. Solo el desvío permite recoger el cristal. Esa unidad extra al empezar el tercer sector hace posible completar los veinte pasos de la ruta elegida.</p>
+<div class="stats"><div><b>46/46</b><span>Pasos reproducidos</span></div><div><b>3/3</b><span>Sectores superados</span></div><div><b>2/3</b><span>Cristales recogidos</span></div><div><b>0</b><span>Oxígeno al llegar</span></div></div>
+<h3>Una partida humana y siete alternativas simuladas</h3>
+<p class="notes" style="margin:5px 0 14px">La primera columna indica las rutas elegidas en los tres sectores, en orden. Los pasos cuentan los movimientos completados.</p>
+<table aria-label="Comparación de las ocho rutas"><thead><tr><th scope="col">Ruta por sector</th><th scope="col">Pasos</th><th scope="col">O₂ final</th><th scope="col">Misión</th></tr></thead><tbody>
+<tr class="original"><th scope="row">Cristal · tanque · tanque (original)</th><td>46</td><td>0</td><td>Llegó</td></tr>
+<tr><th scope="row">Cristal · tanque · directa</th><td>40</td><td>1</td><td>Llegó</td></tr>
+<tr><th scope="row">Cristal · cristal · tanque</th><td>46</td><td>1</td><td>Llegó</td></tr>
+<tr><th scope="row">Cristal · cristal · directa</th><td>40</td><td>2</td><td>Llegó</td></tr>
+<tr><th scope="row">Atajo · tanque · tanque</th><td>41</td><td>0</td><td>Falló</td></tr>
+<tr><th scope="row">Atajo · tanque · directa</th><td>36</td><td>0</td><td>Llegó</td></tr>
+<tr><th scope="row">Atajo · cristal · tanque</th><td>42</td><td>0</td><td>Llegó</td></tr>
+<tr><th scope="row">Atajo · cristal · directa</th><td>36</td><td>1</td><td>Llegó</td></tr>
+
+</tbody></table>
+<p class="notes">La primera fila corresponde a la partida registrada. Siete de las ocho combinaciones llegan a la salida. Esta proporción describe las rutas elegidas para la demo y no estima la probabilidad de ganar.</p>
+<p class="conclusion">Con los mismos 46 pasos, cambiar el tanque del segundo sector por un cristal permite llegar con los tres cristales y una unidad de oxígeno de sobra.</p>
+</section>
+<section class="future" id="futuro"><div><span class="eyebrow">04　/　Lo que sigue</span><h2>¿Aprenderá a elegir el desvío?</h2></div>
+<div><p>La prueba muestra cómo cambia una partida al modificar una ruta. Con un solo recorrido humano no podemos saber por qué se eligió ni afirmar que WATNEY haya aprendido a jugar. En esta versión no entrenamos un modelo.</p><p>Para el próximo ensayo proponemos comparar tres agentes. Uno practicará por su cuenta, otro imitará decisiones humanas y el tercero combinará ambas fuentes. Los evaluaremos en mapas nuevos, con los mismos recursos y el mismo presupuesto de práctica.</p><p>La primera medida será cuántas misiones completan. Después compararemos la reserva final, los cristales y los pasos. Si la estrategia híbrida falla, investigaremos en qué situaciones deja de ayudar la experiencia humana.</p></div>
+</section>
+<section class="refs"><h3>Lecturas que orientan el proyecto</h3>
+<ul><li><a href="https://doi.org/10.1038/s41593-024-01675-7">Jensen et al. (2024)</a> · Planificación y tiempos de respuesta en laberintos.</li>
+<li><a href="https://arxiv.org/abs/2211.00539">Hambro et al. (2022)</a> · Trayectorias humanas y de agentes en NetHack.</li>
+<li><a href="https://arxiv.org/abs/1704.03732">Hester et al. (2017)</a> · Aprendizaje a partir de demostraciones y experiencia propia.</li></ul>
+<p><strong>Datos de la demo.</strong> Esta página utiliza los movimientos de una partida de referencia sin identificadores ni tiempos individuales. El juego público no guarda ni envía tus movimientos. Puedes jugar sin crear una cuenta.</p></section></div></main>
+<footer><div class="wrap"><span>LambdaOpsLab　/　WATNEY · Huellas 001</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+<dialog id="play" aria-labelledby="playtitle">
+<div class="row"><h2 id="playtitle">Huellas en Marte</h2><button id="closeGame">Cerrar ×</button></div>
+<p>Llega a la esclusa verde. Cada paso cuesta 1 de O₂ y las grietas rojas cuestan 3. Tanque azul +5 ahora. Cristal amarillo +1 al inicio de cada sector posterior.</p>
+<div class="row"><small id="playSector"></small><strong id="playAir"></strong><strong id="playGold"></strong></div>
+<canvas id="gameMap" width="360" height="280" role="img" aria-label="Tablero de Marte. Desliza, pulsa las flechas o usa el teclado."></canvas>
+<p id="playLine" role="status"></p><div id="pad"><button aria-label="Norte" id="goN">↑</button><button aria-label="Oeste" id="goO">←</button><button aria-label="Sur" id="goS">↓</button><button aria-label="Este" id="goE">→</button></div>
+<button id="playNext" hidden>Avanzar</button>
+<div class="row"><p>Desliza o usa las flechas.<br>Partida local sin registro.</p><button id="playReset">Reiniciar</button></div>
+</dialog>
+<script>
+
+
+'use strict';
+const $=s=>document.getElementById(s), W=9,H=7,D={N:[0,-1],E:[1,0],S:[0,1],O:[-1,0]}, names={N:'Norte',E:'Este',S:'Sur',O:'Oeste'};
+const templates=[
+['..#...#..','..#.*.#..','....#....','S..!.!..X','.#.###.#.','.#..+..#.','...#.#...'],
+['....#....','.#.*...#.','.#...!.#.','S...#..#X','...##!...','.#..+..#.','...#.#...'],
+['...#..*..','.#.!.###.','..#...#..','S...#.!#X','.#.##....','.+..!.##.','..#.#....'],
+['..#...#..','....#...*','.#.!!#.#.','S..#...#X','##..#.!..','..+..#.#.','...#.....'],
+['..*..#...','.###...#.','...!.#...','S#.#.#.#X','...#.!...','.#..+###.','...#.....'],
+['....#..*.','.##...##.','....#....','S.#.#.!#X','..#...#..','.#..#..+.','...#.....']];
+function levels(seed){
+ const t=seed%6, dir=(Math.floor(seed/6)%2?1:5);
+ return [0,1,2].map(n=>{let m=templates[(t+dir*n)%6].slice();if(seed&(16<<n))m.reverse();if(seed&(128<<n))m=m.map(r=>[...r].reverse().join(''));return m})
+}
+function init(map,bonus=0){let p=map.join('').indexOf('S');return {x:p%W,y:Math.floor(p/W),air:14+bonus,crystals:bonus,tank:false,gem:false,steps:0,status:'activo'}}
+function options(m,s){return Object.keys(D).filter(k=>{const [u,v]=D[k],a=m[s.y+v]?.[s.x+u];return a&&a!=='#'})}
+function move(m,s,k){
+ const r={...s},[dx,dy]=D[k],a=m[s.y+dy]?.[s.x+dx];
+ if(!a||a==='#')return {after:r,event:'bloqueado',cost:0};
+ const cost=a==='!'?3:1;
+ if(s.air<cost)return {after:{...s,air:0,status:'agotado'},event:'oxígeno insuficiente',cost:s.air};
+ r.x+=dx;r.y+=dy;r.air-=cost;r.steps++;
+ let event='paso';
+ if(a==='+'&&!r.tank){r.tank=true;r.air+=5;event='tanque'}
+ if(a==='*'&&!r.gem){r.gem=true;r.crystals++;event='cristal'}
+ if(a==='!')event='grieta';
+ if(a==='X'){r.status='salida';event='salida'}else if(!r.air)r.status='agotado';
+ return {after:r,event,cost}
+}
+let g;
+const palette={d:'#242239',v:'#24436a',w:'#ffedd7',s:'#a8b7cc',o:'#ef6741',y:'#ffb85b',x:'#65e2f5',b:'#318abe',g:'#56e5b3',p:'#fffda6',r:'#943a33',j:'#167560',m:'#633e49',a:'#b05a46',t:'#e7855b',l:'#ffbd7c',f:'#f9ffff'};
+const art={
+ S:['....dddddd....','..ddwwwwwwdd..','.dwwffffffwwd.','.dwddddddddwd.','dwdvxxxvvvvdwd','dwdxfvvvvdvdwd','dwdvvvddddddwd','dswddddddddwsd','.dsswwwwwwssd.','..doddwwddod..','.dwswovvowswd.','.dwswoxxowswd.','.dddssssssddd.','...dwwddwwd...','...dssddssd...','..dddd..dddd..'],
+ '*':['......dd......','.....dppd.....','....dpppyd....','...dpfppyod...','..dpfpypyyod..','.dpfppyypyrod.','dppppyyyoorrrd','.dyyyyoorrrod.','..dyyyooorod..','...dyyoorod...','....dyorod....','.....dood.....','......dd......'],
+ '+':['....dddddd....','....dssssd....','...ddxxxxdd...','..dxffffffxd..','..dxbbbbbbxd..','..dxbbffbbxd..','..dxbffffbxd..','..dxbffffbxd..','..dxbbffbbxd..','..dxbbbbbbxd..','..dxfxxxxfxd..','..dbbbbbbbbd..','...dddddddd...'],
+ X:['...dddddddd...','..dggggggggd..','.dgsffggffsgd.','dgsddddddddsgd','dsjdvvvvvvdjsd','dgjdvvggvvdjgd','dgjdvggggvdjgd','dgjdggffggdjgd','dgjdvvffvvdjgd','dgjdvvffvvdjgd','dsjdvvvvvvdjsd','dsjddddddddjsd','dggggggggggggd','dddddddddddddd'],
+ '#':['.....dddddd.....','...ddttttttdd...','..dttllllttatd..','.dttlttttaattad.','.dtlttttaaattad.','dttttaaaaaattamd','dtaaaaaaamattamd','daaaaataammtaamd','daataaaammmaammd','dmaaaaaammmammmd','dmmaaaammmmmmmmd','.dmmmmmmmmmmmmd.','..dddddddddddd..']};
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function sprite(id,cx,cy,flip=false){
+ const a=art[id];g.save();g.translate(cx,cy);if(flip)g.scale(-1,1);
+ a.forEach((s,j)=>[...s].forEach((t,i)=>{if(t!=='.')rect(i*2-a[0].length,2*j-a.length,2,2,palette[t])}));g.restore()
+}
+function shadow(x,y){rect(x-13,y+10,26,4,'#512d3e');rect(x-9,y+14,18,2,'#633440')}
+function render(m,s,track=[],guide=[],inGame=false){
+ g=$(inGame?'gameMap':'map').getContext('2d');g.imageSmoothingEnabled=false;
+ const airId=inGame?'playAir':'air',starId=inGame?'playGold':'stones';
+ $(airId).textContent='O₂ '+s.air;$(airId).style.color=s.air<4?'#ff8b6b':'';
+ $(starId).textContent='◆ '+s.crystals+' / 3';
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+  const x=i*40,y=j*40,n=(i*3721+j*4637+i*j*39)%97;
+  rect(x,y,40,40,'#703b40');rect(x+1,y+1,39,39,['#a85241','#aa5645','#ad5946','#af5b47'][n%4]);
+  rect(x+2,y+2,37,2,'#bf674c');rect(x+2,y+38,37,2,'#934739');
+  for(let a=1;a<6;a++)rect(x+4+(n+a*31)%30,y+6+(n*a+5)%27,a%3+2,2,a%2?'#8f473d':'#ce7656');
+  if(m[j][i]==='!'){
+   rect(x+3,y+4,35,32,'#68313c');
+   for(let z=0;z<3;z++)for(let b=0;b<8;b++){
+    let yy=y+9+9*z+[0,2,2,-1,-1,1,1,-1][b];
+    rect(x+4+4*b,yy,4,5,'#ff553e');rect(x+4+4*b,yy,4,2,'#ffcb73')
+   }
+  }
+ }
+ for(const i of track){rect(i.x*40+16,i.y*40+15,4,6,'#ffe0ab');rect(i.x*40+22,i.y*40+21,4,5,'#ffe0ab')}
+ if(guide.length){let a=init(m);
+ for(const k of guide){let [u,v]=D[k];for(let z=0;z<5;z++)rect(40*a.x+19+u*z*8,40*a.y+19+v*z*8,3,3,'#7cffe1');a.x+=u;a.y+=v}}
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+  let a=m[j][i],x=i*40+20,y=j*40+20;
+  if(a==='#'){shadow(x,y);sprite('#',x,y-2,(i+j)%3===0)}
+  if(a==='X'||(a==='+'&&!s.tank)||(a==='*'&&!s.gem)){
+   let glow=g.createRadialGradient(x,y,0,x,y,23);glow.addColorStop(0,a==='X'?'#43ffdc':a==='+'?'#43dfff':'#ffe168');glow.addColorStop(1,'rgba(250,220,170,0)');rect(x-23,y-23,46,46,glow);
+   shadow(x,y);sprite(a,x,y-2)
+  }
+ }
+ let X=s.x*40,Y=s.y*40;g.strokeStyle='#ffedab';g.lineWidth=2;g.strokeRect(X+2,Y+2,36,36);
+ shadow(X+20,Y+20);sprite('S',X+20,Y+19);
+}
+
+const routes=[["EENENEESESEE", "EEEEEEEE"], ["ENEESSEESEEENN", "NEEENEENEEESSS"], ["NNNEEEESSSSSSEEEENNN", "NNNEEEESEESEES"]],maps=levels(0);
+function simulate(bits){
+ const sectors=[];let total=0,bonus=0;
+ for(let i=0;i<3;i++){
+  const path=routes[i][bits[i]],m=maps[i],states=[init(m,bonus)],events=[];
+  for(const k of path){
+   const prev=states.at(-1);if(prev.status!=='activo')break;
+   const ans=move(m,prev,k);if(ans.event==='bloqueado')throw Error('Ruta inválida');
+   states.push(ans.after);events.push(ans.event)
+  }
+  const end=states.at(-1);sectors.push({states,events,end,path});total+=end.steps;bonus=end.crystals;
+  if(end.status!=='salida')break
+ }
+ return {sectors,total,bonus}
+}
+let bits=[0,0,0],sim,tab,pos;
+function bind(){
+ sim=simulate(bits);const s=sim.sectors[2],f=s.end,ok=f.status==='salida',n=s.states[0].air;
+ $('flag').textContent=bits.some(Boolean)?'Simulación alternativa':'Partida registrada';
+ $('outcome').textContent=ok?'Llegada con '+f.air+' de oxígeno':'A una casilla de la salida';
+ $('result').className=ok?'':'fail';
+ $('explain').textContent='Último sector · '+n+(f.tank?' + 5':'')+' − '+f.steps+' = '+f.air+' de oxígeno. '+(ok?'Misión completa en '+sim.total+' pasos con '+sim.bonus+(sim.bonus===1?' cristal.':' cristales.'):'Falta una unidad para el paso 20. Prueba otro cristal o cambia la ruta final.');
+ $('second').textContent='Llegas con '+sim.sectors[1].end.air+' de oxígeno. '+(bits[1]?'El cristal aporta +1 al tercer sector.':'El oxígeno sobrante se queda aquí.');
+ for(let j=0;j<3;j++)for(let v=0;v<=1;v++)$('abc'[j]+v).setAttribute('aria-pressed',String(bits[j]===v));
+ jump(2)
+}
+function jump(j){
+ tab=j;for(let i=0;i<3;i++)$('t'+i).setAttribute('aria-pressed',String(i===tab));
+ $('progress').max=sim.sectors[tab].events.length;draw(+ $('progress').max)
+}
+function draw(i){
+ const s=sim.sectors[tab];pos=i;$('progress').value=i;const st=s.states[i];
+ render(maps[tab],st,s.states.slice(0,i));
+ $('source').textContent=bits[tab]?'RUTA ALTERNATIVA':'RUTA ORIGINAL';
+ $('less').disabled=!i;$('more').disabled=i===s.events.length;
+ $('readout').textContent='Paso '+i+' de '+s.path.length;
+ $('detail').textContent=i===0?'Inicio · '+st.air+' de oxígeno.':names[s.path[i-1]]+' · '+s.events[i-1]+' · O₂ '+s.states[i-1].air+' → '+st.air+(st.status==='agotado'?' · No queda oxígeno para entrar.':st.status==='salida'?' · Sector superado.':'');
+}
+for(let j=0;j<3;j++){
+ $('t'+j).onclick=()=>jump(j);
+ for(let v=0;v<=1;v++) $('abc'[j]+v).onclick=()=>{bits[j]=v;bind()}
+}
+$('less').onclick=()=>draw(Math.max(pos-1,0));$('more').onclick=()=>draw(Math.min(pos+1,sim.sectors[tab].events.length));$('progress').oninput=e=>draw(+e.target.value);
+$('reset').onclick=()=>{bits=[0,0,0];bind()};bind()
+const play=$('play'), gameMap=$('gameMap');
+let stage=0,playerState,totalSteps=0,swipe=null;
+function refreshPlay(){
+ render(maps[stage],playerState,[],[],true);
+ $('playSector').textContent='SECTOR '+(stage+1)+' / 3';
+ const ended=playerState.status!=='activo';
+ $('pad').hidden=ended;$('playNext').hidden=!ended;
+ if(ended){
+  const success=playerState.status==='salida';
+  $('playLine').textContent=(success?stage===2?'¡Misión completa!':'Esclusa abierta.':'Sin oxígeno.')+' '+totalSteps+' pasos en total.';
+  $('playNext').textContent=success&&stage<2?'Siguiente sector →':'Volver a jugar'
+ }
+}
+function begin(){
+ stage=0;totalSteps=0;swipe=null;playerState=init(maps[stage]);
+ $('playLine').textContent='Busca la salida verde.';refreshPlay()
+}
+function stepPlay(k){
+ if(!play.open||playerState.status!=='activo')return;
+ const prev=playerState,u=move(maps[stage],prev,k);playerState=u.after;totalSteps+=playerState.steps-prev.steps;
+ $('playLine').textContent=({bloqueado:'Roca o borde. Prueba otra dirección.',cristal:'Cristal recogido.',tanque:'Tanque recogido. +5 de oxígeno.',grieta:'Grieta. Has gastado 3 de oxígeno.'})[u.event]||'Paso '+playerState.steps+' · '+names[k];
+ refreshPlay()
+}
+$('openGame').onclick=()=>{begin();play.showModal()};
+$('closeGame').onclick=()=>play.close();
+$('playReset').onclick=begin;
+$('playNext').onclick=()=>{
+ if(playerState.status==='salida'&&stage<2){
+  stage++;playerState=init(maps[stage],playerState.crystals);
+  $('playLine').textContent='Sector '+(stage+1)+' · Reserva inicial de '+playerState.air+'.';refreshPlay()
+ }else begin()
+};
+for(const k of Object.keys(D))$('go'+k).onclick=()=>stepPlay(k);
+play.onkeydown=e=>{
+ if(!play.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ const key=({ArrowUp:'N',ArrowDown:'S',ArrowLeft:'O',ArrowRight:'E',w:'N',s:'S',a:'O',d:'E'})[e.key];
+ if(key){e.preventDefault();if(!e.repeat)stepPlay(key)}
+};
+gameMap.onpointerdown=e=>{if(e.isPrimary){swipe=[e.clientX,e.clientY,e.pointerId];gameMap.setPointerCapture(e.pointerId)}};
+gameMap.onpointercancel=()=>{swipe=null};
+gameMap.onpointerup=e=>{
+ if(!swipe||swipe[2]!==e.pointerId)return;
+ const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null;
+ if(Math.max(Math.abs(dx),Math.abs(dy))>=13)stepPlay(Math.abs(dx)>Math.abs(dy)?dx>0?'E':'O':dy>0?'S':'N')
+};
+
+</script>
+</body></html>
